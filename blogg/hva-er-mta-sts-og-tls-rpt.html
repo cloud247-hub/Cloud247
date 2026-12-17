@@ -113,12 +113,14 @@
 <p>MTA-STS består av to deler.</p>
 <h3>1. Policyfilen</h3>
 <p>En tekstfil som ligger på HTTPS på en fast adresse:</p>
-<pre class="highlight"><code>https://mta-sts.eksempel.no/.well-known/mta-sts.txt</code></pre>
+<div class="highlight"><pre><span></span><code>https://mta-sts.eksempel.no/.well-known/mta-sts.txt
+</code></pre></div>
 <p>Innholdet ser slik ut for et domene som bruker Microsoft 365:</p>
-<pre class="highlight"><code>version: STSv1
+<div class="highlight"><pre><span></span><code>version: STSv1
 mode: testing
 mx: *.mail.protection.outlook.com
-max_age: 86400</code></pre>
+max_age: 86400
+</code></pre></div>
 <ul>
 <li><code>version</code> er alltid <code>STSv1</code>.</li>
 <li><code>mode</code> er <code>testing</code>, <code>enforce</code> eller <code>none</code>.</li>
@@ -128,14 +130,16 @@ max_age: 86400</code></pre>
 <p>Filen må leveres over HTTPS med gyldig sertifikat for <code>mta-sts.eksempel.no</code>.</p>
 <h3>2. TXT-posten <code>_mta-sts</code></h3>
 <p>En DNS-post som forteller at policyen finnes, og hvilken versjon den har:</p>
-<pre class="highlight"><code>_mta-sts.eksempel.no  TXT  "v=STSv1; id=20261017T1200"</code></pre>
+<div class="highlight"><pre><span></span><code>_mta-sts.eksempel.no  TXT  "v=STSv1; id=20261017T1200"
+</code></pre></div>
 <p><code>id</code> er en fri tekst (bokstaver og tall) som må endres hver gang du endrer policyfilen. Det er slik avsenderne vet at de skal hente policyen på nytt. Mange bruker dato og klokkeslett. Glemmer du å endre <code>id</code>, kan avsendere fortsette å bruke den gamle policyen til <code>max_age</code> går ut.</p>
 <h2>Testing før enforce</h2>
 <p>Begynn alltid med <code>mode: testing</code>. Da følger avsenderne ikke policyen strengt, men de rapporterer hvis levering ville ha feilet. Det er her TLS-RPT kommer inn.</p>
 <p>Gå til <code>mode: enforce</code> først når rapportene viser at alt fungerer. Husk å endre <code>id</code> i TXT-posten samtidig. Når du er sikker på at oppsettet er stabilt, kan du øke <code>max_age</code>, for eksempel til en uke eller mer.</p>
 <h2>Hva TLS-RPT gjør</h2>
 <p>TLS-RPT (SMTP TLS Reporting, RFC 8460) gir deg rapporter fra avsenderne om hvordan TLS-leveringen til domenet ditt gikk: hvor mange forbindelser som lyktes, og hvilke som feilet og hvorfor. Det settes opp med én TXT-post:</p>
-<pre class="highlight"><code>_smtp._tls.eksempel.no  TXT  "v=TLSRPTv1; rua=mailto:tlsrpt@eksempel.no"</code></pre>
+<div class="highlight"><pre><span></span><code>_smtp._tls.eksempel.no  TXT  "v=TLSRPTv1; rua=mailto:tlsrpt@eksempel.no"
+</code></pre></div>
 <p>Rapportene kommer som JSON-filer, vanligvis daglig. De viser feil som:</p>
 <ul>
 <li>sertifikatet passer ikke til vertsnavnet</li>
@@ -180,22 +184,22 @@ Ja. Du får rapporter om TLS-feil uansett, og det er et fornuftig første steg f
         <h2 id="related-title">Flere innlegg</h2>
         <div class="post-grid">
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-17">17. oktober 2026</time> &middot; 7 min lesing</p>
-          <h3><a href="/blogg/entra-app-secret-utlopt">Entra app-secret utløpt? Slik fornyer du uten nedetid</a></h3>
-          <p>Client secret utløpt i Microsoft Entra ID (AADSTS7000222)? Slik finner du utløpsdatoen, fornyer uten nedetid og holder oversikt over app-secrets.</p>
-          <a class="post-card-link" href="/blogg/entra-app-secret-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/treg-wifi-pa-kontoret">Treg Wi-Fi på kontoret? Slik finner du døde soner og flaskehalser</a></h3>
+          <p>Treg eller ustabil Wi-Fi på kontoret? Slik finner du ut om problemet er linjen eller det trådløse nettet, hvordan du kartlegger dekningen og hva som hjelper.</p>
+          <a class="post-card-link" href="/blogg/treg-wifi-pa-kontoret" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-10">10. oktober 2026</time> &middot; 12 min lesing</p>
-          <h3><a href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/">Slik setter du opp DANE i Microsoft 365 (Exchange Online)</a></h3>
-          <p>Steg for steg: slå på innkommende SMTP DANE med DNSSEC i Exchange Online med PowerShell, sjekk at det virker og rull tilbake trygt.</p>
-          <a class="post-card-link" href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/" aria-hidden="true" tabindex="-1">Les guiden <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 6 min lesing</p>
+          <h3><a href="/blogg/slik-kjenner-du-igjen-phishing">Slik kjenner du igjen phishing – tegnene som avslører svindelen</a></h3>
+          <p>Phishing blir stadig mer overbevisende. Her er tegnene som avslører falske e-poster, SMS-er og Teams-meldinger, og hva du gjør hvis du har klikket.</p>
+          <a class="post-card-link" href="/blogg/slik-kjenner-du-igjen-phishing" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-03">3. oktober 2026</time> &middot; 6 min lesing</p>
-          <h3><a href="/blogg/apple-push-sertifikat-utlopt">Apple MDM push-sertifikat utløpt i Intune? Gjør dette</a></h3>
-          <p>Har Apple MDM push-sertifikatet (APNs) utløpt i Intune? Slik fornyer du det uten å re-enrolle enheter, og hvilke Apple-tokens som også utløper hvert år.</p>
-          <a class="post-card-link" href="/blogg/apple-push-sertifikat-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/hvilke-sarbarheter-bor-du-patche-forst">Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart</a></h3>
+          <p>Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.</p>
+          <a class="post-card-link" href="/blogg/hvilke-sarbarheter-bor-du-patche-forst" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         </div>
       </div>

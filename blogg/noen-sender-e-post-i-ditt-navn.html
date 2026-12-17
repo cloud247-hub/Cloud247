@@ -118,7 +118,8 @@
 <p><strong>SPF</strong> er en DNS-post som lister hvilke servere som har lov til å sende for domenet ditt. Svakheten er at SPF sjekker envelope-from (Return-Path), ikke avsenderen mottakeren ser. Les mer i innlegget om <a href="/blogg/spf-feiler-10-oppslag">SPF og grensen på 10 DNS-oppslag</a>.</p>
 <p><strong>DKIM</strong> er en digital signatur som legges på hver e-post. Mottakeren henter den offentlige nøkkelen fra DNS og sjekker at e-posten ikke er endret og er signert av domenet. I Microsoft 365 skrus DKIM på i Microsoft Defender-portalen, med to CNAME-poster (<code>selector1._domainkey</code> og <code>selector2._domainkey</code>).</p>
 <p><strong>DMARC</strong> binder det sammen. DMARC krever at SPF eller DKIM ikke bare passerer, men også samsvarer med domenet i From-feltet. Og DMARC forteller mottakeren hva som skal skje når sjekken feiler:</p>
-<pre class="highlight"><code>_dmarc.eksempel.no  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc@eksempel.no"</code></pre>
+<div class="highlight"><pre><span></span><code>_dmarc.eksempel.no  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc@eksempel.no"
+</code></pre></div>
 <h2>Slik sjekker du ditt eget domene</h2>
 <p>Begynn med en rask sjekk utenfra:</p>
 <ul>
@@ -196,22 +197,22 @@ Det kommer an på hvor mange tjenester som sender e-post for dere. Rapportene vi
         <h2 id="related-title">Flere innlegg</h2>
         <div class="post-grid">
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-17">17. oktober 2026</time> &middot; 7 min lesing</p>
-          <h3><a href="/blogg/entra-app-secret-utlopt">Entra app-secret utløpt? Slik fornyer du uten nedetid</a></h3>
-          <p>Client secret utløpt i Microsoft Entra ID (AADSTS7000222)? Slik finner du utløpsdatoen, fornyer uten nedetid og holder oversikt over app-secrets.</p>
-          <a class="post-card-link" href="/blogg/entra-app-secret-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/treg-wifi-pa-kontoret">Treg Wi-Fi på kontoret? Slik finner du døde soner og flaskehalser</a></h3>
+          <p>Treg eller ustabil Wi-Fi på kontoret? Slik finner du ut om problemet er linjen eller det trådløse nettet, hvordan du kartlegger dekningen og hva som hjelper.</p>
+          <a class="post-card-link" href="/blogg/treg-wifi-pa-kontoret" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-10">10. oktober 2026</time> &middot; 12 min lesing</p>
-          <h3><a href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/">Slik setter du opp DANE i Microsoft 365 (Exchange Online)</a></h3>
-          <p>Steg for steg: slå på innkommende SMTP DANE med DNSSEC i Exchange Online med PowerShell, sjekk at det virker og rull tilbake trygt.</p>
-          <a class="post-card-link" href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/" aria-hidden="true" tabindex="-1">Les guiden <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 6 min lesing</p>
+          <h3><a href="/blogg/slik-kjenner-du-igjen-phishing">Slik kjenner du igjen phishing – tegnene som avslører svindelen</a></h3>
+          <p>Phishing blir stadig mer overbevisende. Her er tegnene som avslører falske e-poster, SMS-er og Teams-meldinger, og hva du gjør hvis du har klikket.</p>
+          <a class="post-card-link" href="/blogg/slik-kjenner-du-igjen-phishing" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-03">3. oktober 2026</time> &middot; 6 min lesing</p>
-          <h3><a href="/blogg/apple-push-sertifikat-utlopt">Apple MDM push-sertifikat utløpt i Intune? Gjør dette</a></h3>
-          <p>Har Apple MDM push-sertifikatet (APNs) utløpt i Intune? Slik fornyer du det uten å re-enrolle enheter, og hvilke Apple-tokens som også utløper hvert år.</p>
-          <a class="post-card-link" href="/blogg/apple-push-sertifikat-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/hvilke-sarbarheter-bor-du-patche-forst">Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart</a></h3>
+          <p>Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.</p>
+          <a class="post-card-link" href="/blogg/hvilke-sarbarheter-bor-du-patche-forst" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         </div>
       </div>

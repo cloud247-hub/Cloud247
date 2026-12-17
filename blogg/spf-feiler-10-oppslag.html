@@ -108,7 +108,8 @@
 <h2>Hva SPF gjør</h2>
 <p>SPF (Sender Policy Framework) er en TXT-post i DNS som sier hvilke servere som har lov til å sende e-post for domenet ditt. Når en mottakerserver får en e-post fra <code>post@eksempel.no</code>, slår den opp SPF-posten til eksempel.no og sjekker om IP-adressen som leverte e-posten, står på listen.</p>
 <p>En enkel SPF-post for et domene som bare sender via Microsoft 365, ser slik ut:</p>
-<pre class="highlight"><code>v=spf1 include:spf.protection.outlook.com -all</code></pre>
+<div class="highlight"><pre><span></span><code>v=spf1 include:spf.protection.outlook.com -all
+</code></pre></div>
 <ul>
 <li><code>v=spf1</code> sier at dette er en SPF-post.</li>
 <li><code>include:spf.protection.outlook.com</code> henter inn Microsofts liste over sendeservere.</li>
@@ -118,15 +119,17 @@
 <p>SPF-standarden (RFC 7208) setter en grense: mottakeren skal ikke gjøre mer enn 10 DNS-oppslag for å evaluere SPF-posten. Blir grensen passert, er resultatet <code>permerror</code>, og SPF regnes som feilet.</p>
 <p>Det som teller som oppslag, er mekanismene <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code> og modifikatoren <code>redirect</code>. <code>ip4</code>, <code>ip6</code> og <code>all</code> teller ikke.</p>
 <p>Det som overrasker mange, er at oppslagene i en include også teller. Ta dette eksempelet:</p>
-<pre class="highlight"><code>v=spf1 include:spf.protection.outlook.com include:_spf.nyhetsbrev.example include:mail.crm.example include:spf.faktura.example include:_spf.support.example mx a -all</code></pre>
+<div class="highlight"><pre><span></span><code>v=spf1 include:spf.protection.outlook.com include:_spf.nyhetsbrev.example include:mail.crm.example include:spf.faktura.example include:_spf.support.example mx a -all
+</code></pre></div>
 <p>Det ser ut som sju oppslag. Men hvis <code>_spf.nyhetsbrev.example</code> selv inneholder tre include-er, og CRM-leverandøren har to, er du allerede over grensen. Du ser det ikke i din egen post. Du må følge hele kjeden.</p>
 <p>I tillegg har standarden en grense på to «tomme» oppslag (void lookups), altså oppslag som ikke gir svar. En include som peker på et domene som ikke lenger finnes, kan derfor også gi feil.</p>
 <h2>De vanligste feilene</h2>
 <h3>1. Flere SPF-poster på samme domene</h3>
 <p>Et domene skal ha én TXT-post som begynner med <code>v=spf1</code>. Har du to, for eksempel én fra den gamle e-postleverandøren og én for Microsoft 365, er resultatet <code>permerror</code> uansett hva postene inneholder.</p>
 <p>Feil:</p>
-<pre class="highlight"><code>eksempel.no  TXT  "v=spf1 include:spf.protection.outlook.com -all"
-eksempel.no  TXT  "v=spf1 include:_spf.gammel-leverandor.example ~all"</code></pre>
+<div class="highlight"><pre><span></span><code>eksempel.no  TXT  "v=spf1 include:spf.protection.outlook.com -all"
+eksempel.no  TXT  "v=spf1 include:_spf.gammel-leverandor.example ~all"
+</code></pre></div>
 <p>Riktig er å slå dem sammen til én post, eller fjerne den gamle hvis tjenesten ikke er i bruk.</p>
 <h3>2. Include for alle tjenester, også de som ikke trenger det</h3>
 <p>Mange tjenester sender med sitt eget domene i envelope-from (Return-Path), selv om avsenderen som vises, er ditt domene. Da sjekkes SPF mot deres domene, ikke ditt, og include-en din gjør ingenting annet enn å bruke opp oppslag. Sjekk dokumentasjonen til tjenesten eller headerne i en e-post de har sendt før du legger til en include.</p>
@@ -174,22 +177,22 @@ Ja. DMARC godtar e-posten hvis SPF eller DKIM passerer og samsvarer med avsender
         <h2 id="related-title">Flere innlegg</h2>
         <div class="post-grid">
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-17">17. oktober 2026</time> &middot; 7 min lesing</p>
-          <h3><a href="/blogg/entra-app-secret-utlopt">Entra app-secret utløpt? Slik fornyer du uten nedetid</a></h3>
-          <p>Client secret utløpt i Microsoft Entra ID (AADSTS7000222)? Slik finner du utløpsdatoen, fornyer uten nedetid og holder oversikt over app-secrets.</p>
-          <a class="post-card-link" href="/blogg/entra-app-secret-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/treg-wifi-pa-kontoret">Treg Wi-Fi på kontoret? Slik finner du døde soner og flaskehalser</a></h3>
+          <p>Treg eller ustabil Wi-Fi på kontoret? Slik finner du ut om problemet er linjen eller det trådløse nettet, hvordan du kartlegger dekningen og hva som hjelper.</p>
+          <a class="post-card-link" href="/blogg/treg-wifi-pa-kontoret" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-10">10. oktober 2026</time> &middot; 12 min lesing</p>
-          <h3><a href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/">Slik setter du opp DANE i Microsoft 365 (Exchange Online)</a></h3>
-          <p>Steg for steg: slå på innkommende SMTP DANE med DNSSEC i Exchange Online med PowerShell, sjekk at det virker og rull tilbake trygt.</p>
-          <a class="post-card-link" href="https://dmarc.cloud247.no/guider/dane-i-microsoft-365/" aria-hidden="true" tabindex="-1">Les guiden <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 6 min lesing</p>
+          <h3><a href="/blogg/slik-kjenner-du-igjen-phishing">Slik kjenner du igjen phishing – tegnene som avslører svindelen</a></h3>
+          <p>Phishing blir stadig mer overbevisende. Her er tegnene som avslører falske e-poster, SMS-er og Teams-meldinger, og hva du gjør hvis du har klikket.</p>
+          <a class="post-card-link" href="/blogg/slik-kjenner-du-igjen-phishing" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         <article class="post-card">
-          <p class="post-meta"><time datetime="2026-10-03">3. oktober 2026</time> &middot; 6 min lesing</p>
-          <h3><a href="/blogg/apple-push-sertifikat-utlopt">Apple MDM push-sertifikat utløpt i Intune? Gjør dette</a></h3>
-          <p>Har Apple MDM push-sertifikatet (APNs) utløpt i Intune? Slik fornyer du det uten å re-enrolle enheter, og hvilke Apple-tokens som også utløper hvert år.</p>
-          <a class="post-card-link" href="/blogg/apple-push-sertifikat-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/hvilke-sarbarheter-bor-du-patche-forst">Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart</a></h3>
+          <p>Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.</p>
+          <a class="post-card-link" href="/blogg/hvilke-sarbarheter-bor-du-patche-forst" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
         </article>
         </div>
       </div>

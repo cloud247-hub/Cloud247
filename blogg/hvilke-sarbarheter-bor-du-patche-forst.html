@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart | Cloud247</title>
+  <meta name="description" content="Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.">
+  <link rel="canonical" href="https://cloud247.no/blogg/hvilke-sarbarheter-bor-du-patche-forst">
+  <meta name="theme-color" content="#061A2F">
+  <script>(function(){var t;try{t=localStorage.getItem('cloud247-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t})();</script>
+  <meta property="og:title" content="Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart | Cloud247">
+  <meta property="og:description" content="Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cloud247.no/blogg/hvilke-sarbarheter-bor-du-patche-forst">
+  <meta property="og:site_name" content="Cloud247">
+  <meta property="og:locale" content="nb_NO">
+  <meta name="twitter:card" content="summary">
+  <meta property="article:published_time" content="2026-12-17">
+  <link rel="icon" href="/assets/cloud247-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261105-dark">
+  <link rel="stylesheet" href="/blogg/blogg.css?v=20261105-dark">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart",
+      "description": "Hver måned kommer det hundrevis av nye sårbarheter. Slik bruker du CVSS, EPSS og KEV-listen til å finne ut hva som må patches først.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "nb",
+      "url": "https://cloud247.no/blogg/hvilke-sarbarheter-bor-du-patche-forst",
+      "mainEntityOfPage": "https://cloud247.no/blogg/hvilke-sarbarheter-bor-du-patche-forst",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://cloud247.no/#organization",
+        "name": "Cloud247",
+        "url": "https://cloud247.no/",
+        "logo": "https://cloud247.no/assets/cloud247-logo.svg"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://cloud247.no/#organization",
+        "name": "Cloud247",
+        "url": "https://cloud247.no/",
+        "logo": "https://cloud247.no/assets/cloud247-logo.svg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cloud Toolbox",
+          "item": "https://cloud247.no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogg",
+          "item": "https://cloud247.no/blogg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart",
+          "item": "https://cloud247.no/blogg/hvilke-sarbarheter-bor-du-patche-forst"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Cloud247">
+        <img src="/assets/cloud247-logo.svg" alt="Cloud247 Technology">
+      </a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/">Verkt&oslash;y</a>
+        <a href="/blogg/" aria-current="false">Blogg</a>
+        <button class="theme-toggle" type="button" aria-label="Bytt til m&oslash;rk modus" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero post-hero">
+      <div class="shell post-shell">
+        <nav class="breadcrumb" aria-label="Br&oslash;dsmuler"><a href="/">Cloud Toolbox</a> <span aria-hidden="true">/</span> <a href="/blogg/">Blogg</a></nav>
+        <h1>Hvilke sårbarheter bør du patche først? CVE, CVSS og KEV forklart</h1>
+        <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing &middot; Cloud247</p>
+      </div>
+    </section>
+
+    <article class="post-body">
+      <div class="shell post-shell prose">
+<p>Patch Tuesday kommer den andre tirsdagen hver måned, med titalls rettelser bare fra Microsoft. I tillegg kommer oppdateringer for nettlesere, brannmurer, VPN-løsninger og alt annet dere bruker. Ingen IT-avdeling rekker å gjøre alt på én dag, og det er heller ikke nødvendig. Spørsmålet er hva som må gjøres i dag, og hva som kan vente til neste vedlikeholdsvindu.</p>
+<p>Her er begrepene du trenger, og en enkel måte å prioritere på.</p>
+<h2>CVE: navnet på sårbarheten</h2>
+<p>En <strong>CVE</strong> (Common Vulnerabilities and Exposures) er et unikt nummer for en kjent sårbarhet, for eksempel <code>CVE-2026-12345</code>. Nummeret sier ingenting om hvor alvorlig sårbarheten er, bare at den er registrert og kan omtales entydig. Det er CVE-nummeret leverandører, sikkerhetsvarsler og skannere bruker for å snakke om det samme.</p>
+<h2>CVSS: hvor alvorlig er den i teorien?</h2>
+<p><strong>CVSS</strong> (Common Vulnerability Scoring System) gir hver sårbarhet en score fra 0 til 10:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>CVSS-score</th>
+<th>Alvorlighet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,1–3,9</td>
+<td>Lav</td>
+</tr>
+<tr>
+<td>4,0–6,9</td>
+<td>Middels</td>
+</tr>
+<tr>
+<td>7,0–8,9</td>
+<td>Høy</td>
+</tr>
+<tr>
+<td>9,0–10,0</td>
+<td>Kritisk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scoren tar hensyn til ting som om sårbarheten kan utnyttes over nettverket, om angriperen må være innlogget, og hva som kan skje: lekkasje av data, endring av data eller at systemet stopper.</p>
+<p>Svakheten er at CVSS beskriver det teoretisk verste tilfellet. En stor andel av alle sårbarheter får høy eller kritisk score, men bare en liten del av dem blir faktisk utnyttet. Sorterer du bare på CVSS, får du en lang liste der alt haster, og da haster i praksis ingenting.</p>
+<h2>KEV: blir den utnyttet nå?</h2>
+<p><strong>KEV</strong> (Known Exploited Vulnerabilities) er en liste som vedlikeholdes av den amerikanske sikkerhetsmyndigheten CISA. Den inneholder sårbarheter som det finnes bevis for at angripere <strong>faktisk utnytter</strong>. Amerikanske føderale etater er pålagt å rette dem innen fastsatte frister, men listen er nyttig for alle.</p>
+<p>Står en sårbarhet på KEV-listen, er det ikke lenger et teoretisk spørsmål. Noen bruker den allerede, og den bør gå foran nesten alt annet.</p>
+<h2>EPSS: hvor sannsynlig er det at den blir utnyttet?</h2>
+<p><strong>EPSS</strong> (Exploit Prediction Scoring System) fra FIRST anslår sannsynligheten for at en sårbarhet blir utnyttet de neste 30 dagene. Der CVSS svarer på «hvor ille kan det bli?», svarer EPSS på «hvor sannsynlig er det?». En sårbarhet med høy CVSS og lav EPSS kan ofte vente litt. En med middels CVSS og høy EPSS bør du se på raskt.</p>
+<h2>En enkel prioriteringsrekkefølge</h2>
+<ol>
+<li><strong>Står på KEV-listen og finnes hos dere:</strong> Patch nå. Dette er det angripere bruker i dag.</li>
+<li><strong>Systemer som er eksponert mot internett:</strong> VPN, brannmurer, e-postservere, eksterne webtjenester og fjerntilgang. Høy CVSS her bør tas raskt, fordi hvem som helst kan nå dem.</li>
+<li><strong>Høy EPSS eller offentlig tilgjengelig utnyttelseskode:</strong> Prioriter selv om sårbarheten ikke står på KEV ennå.</li>
+<li><strong>Kritisk og høy CVSS på interne systemer:</strong> Ta det i neste faste vedlikeholdsvindu.</li>
+<li><strong>Resten:</strong> Følg den vanlige oppdateringsrutinen.</li>
+</ol>
+<p>Det viktigste spørsmålet er alltid om dere faktisk har det sårbare produktet og versjonen. En kritisk sårbarhet i noe dere ikke bruker, er ikke deres problem. Da trenger du oversikt over hva som kjører hvor.</p>
+<h2>Gjør det til en rutine</h2>
+<ul>
+<li><strong>Ha oversikt over det dere har:</strong> operativsystemer, programvare, nettverksutstyr og skytjenester. Uten den vet du ikke hva som er relevant.</li>
+<li><strong>Les sammendragene etter Patch Tuesday</strong> og sjekk om noe er markert som utnyttet.</li>
+<li><strong>Følg med på KEV-listen</strong> og leverandørenes sikkerhetsvarsler, særlig for utstyr mot internett.</li>
+<li><strong>Automatiser det som kan automatiseres.</strong> I Microsoft 365 kan Windows Update for Business og Intune rulle ut oppdateringer i ringer, slik at en liten testgruppe får dem først.</li>
+<li><strong>Ha en plan for unntak.</strong> Kan noe ikke patches med en gang, begrens tilgangen til det eller slå av funksjonen som er sårbar til rettelsen er på plass.</li>
+</ul>
+<h2>Vanlige spørsmål</h2>
+<p><strong>Bør vi alltid patche alt med CVSS 9 eller høyere med en gang?</strong><br>
+Ikke nødvendigvis. Det avhenger av om dere har produktet, om det er eksponert og om sårbarheten faktisk blir utnyttet. KEV og EPSS hjelper deg å skille ut det som haster.</p>
+<p><strong>Hva er en nulldagssårbarhet?</strong><br>
+En sårbarhet som blir utnyttet før leverandøren har en rettelse klar. Da må du ofte bruke midlertidige tiltak, som å blokkere tilgang eller slå av en funksjon, til oppdateringen kommer.</p>
+<p><strong>Hvor ofte oppdateres KEV-listen?</strong><br>
+Flere ganger i uken. Derfor lønner det seg å følge den fortløpende, ikke bare én gang i måneden.</p>
+<p><strong>Trenger et lite firma egentlig dette?</strong><br>
+Ja, men i mindre skala. Mange angrep mot små bedrifter bruker kjente sårbarheter i VPN, brannmurer og e-postsystemer som ikke er oppdatert. Å holde disse oppdatert gir mye beskyttelse for lite innsats.</p>
+<h2>Kort oppsummert</h2>
+<ul>
+<li>CVE er navnet, CVSS er hvor alvorlig sårbarheten kan være, EPSS er hvor sannsynlig det er at den blir utnyttet, og KEV viser hva som faktisk blir utnyttet.</li>
+<li>Patch først det som står på KEV-listen, og det som er eksponert mot internett.</li>
+<li>Sjekk alltid om dere faktisk har det sårbare produktet før du lar det styre prioriteringen.</li>
+<li>Gjør det til en rutine, ikke en brannøvelse.</li>
+</ul>
+<aside class="post-cta"><p><strong>Vil du se hva som haster akkurat nå?</strong> Security Central samler CVE-data, kjente utnyttede sårbarheter og sikkerhetsnyheter i én oversikt. Du ser de viktigste funnene først, kan filtrere på plattform og periode, og finner raskt ut hva som bør prioriteres. <a href="https://securitycentral.cloud247.no/?utm_source=blogg&amp;utm_medium=blog&amp;utm_campaign=des-blogg&amp;utm_content=sarbarheter-cta-bunn">Åpne Security Central</a></p></aside>
+
+      </div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="shell">
+        <h2 id="related-title">Flere innlegg</h2>
+        <div class="post-grid">
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 5 min lesing</p>
+          <h3><a href="/blogg/treg-wifi-pa-kontoret">Treg Wi-Fi på kontoret? Slik finner du døde soner og flaskehalser</a></h3>
+          <p>Treg eller ustabil Wi-Fi på kontoret? Slik finner du ut om problemet er linjen eller det trådløse nettet, hvordan du kartlegger dekningen og hva som hjelper.</p>
+          <a class="post-card-link" href="/blogg/treg-wifi-pa-kontoret" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+        </article>
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-12-17">17. desember 2026</time> &middot; 6 min lesing</p>
+          <h3><a href="/blogg/slik-kjenner-du-igjen-phishing">Slik kjenner du igjen phishing – tegnene som avslører svindelen</a></h3>
+          <p>Phishing blir stadig mer overbevisende. Her er tegnene som avslører falske e-poster, SMS-er og Teams-meldinger, og hva du gjør hvis du har klikket.</p>
+          <a class="post-card-link" href="/blogg/slik-kjenner-du-igjen-phishing" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+        </article>
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-10-17">17. oktober 2026</time> &middot; 7 min lesing</p>
+          <h3><a href="/blogg/entra-app-secret-utlopt">Entra app-secret utløpt? Slik fornyer du uten nedetid</a></h3>
+          <p>Client secret utløpt i Microsoft Entra ID (AADSTS7000222)? Slik finner du utløpsdatoen, fornyer uten nedetid og holder oversikt over app-secrets.</p>
+          <a class="post-card-link" href="/blogg/entra-app-secret-utlopt" aria-hidden="true" tabindex="-1">Les innlegget <span>&rarr;</span></a>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>&copy; <span id="year"></span> Cloud247</span>
+      <span class="footer-links"><a href="/">Cloud Toolbox</a><a href="/blogg/">Blogg</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/theme.js?v=20261105-dark"></script>
+</body>
+</html>
